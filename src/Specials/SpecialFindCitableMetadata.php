@@ -6,6 +6,7 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\SpecialPage\SpecialPage;
 use SCI\CitationResourceMatchFinder;
 use SCI\FilteredMetadata\HttpResponseParserFactory;
+
 use SCI\FilteredMetadata\MediaWikiHttpRequest;
 use SCI\Setup;
 use SCI\Specials\CitableMetadata\PageBuilder;
@@ -20,12 +21,7 @@ use SMW\Services\ServicesFactory as ApplicationFactory;
 class SpecialFindCitableMetadata extends SpecialPage {
 
 	public function __construct() {
-		if ( version_compare( MW_VERSION, '1.46', '<' ) ) {
-			// Before 1.46, MediaWiki checks the restriction given here, not getRestriction()
-			parent::__construct( 'FindCitableMetadata', 'sci-metadatasearch' );
-		} else {
-			parent::__construct( 'FindCitableMetadata' );
-		}
+		parent::__construct( 'FindCitableMetadata' );
 	}
 
 	public function getRestriction(): string {
