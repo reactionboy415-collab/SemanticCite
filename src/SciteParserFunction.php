@@ -284,6 +284,10 @@ class SciteParserFunction {
 
 			foreach ( $values as $value ) {
 
+				if ( $this->parserData->getParser() !== null ) {
+					$value = $this->parserData->getParser()->getStripState()->unstripBoth( $value );
+				}
+
 				$dataValue = $this->dataValueFactory->newDataValueByText(
 						$property,
 						trim( $value ),
